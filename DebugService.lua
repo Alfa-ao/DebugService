@@ -19,19 +19,14 @@ log( 111, 222, {}, mainForm )
 
 ]]
 --------------------------------------------------------------------------------
-
 Global( "DebugService", {} )
-
-
-
+--------------------------------------------------------------------------------
 -- Подключена ли библиотека (var_dump).
 local _var_dump_exists = type( rawget( _G, "var_dump" ) ) == "function"
-
 local _oldOptionReturnDump = _var_dump_exists and __CONFIG_VAR_DUMP.DEBUG.returnDump or false
-
 -- Активация Console инструмента. Автоматически переключается.
 local _console_api = false
-
+--------------------------------------------------------------------------------
 -- Дополнительная функция log( ... ). Можно юзать везде для удобства.
 Global( "log", function( ... )
 	if _console_api then
@@ -44,13 +39,14 @@ Global( "log", function( ... )
 		( _var_dump_exists and var_dump or LogInfo )( ... )
 	end
 end )
-
-
-
 --------------------------------------------------------------------------------
---- @param categories table Таблица состояния категорий логирования (category - имя категории, значение - boolean).
+--- @param categories table|nil Таблица состояния категорий логирования (category - имя категории, значение - boolean).
 --------------------------------------------------------------------------------
 function DebugService:Init( categories )
+	if not self._categories then
+		advEvent.RegisterEventHandlers( false, self:GetEventHandlers() )
+	end
+	
 	self._categories = type( categories ) == "table" and categories or {}
 	
 	for category, _ in pairs( self._categories ) do
@@ -59,12 +55,7 @@ function DebugService:Init( categories )
             DebugService:Log( category, ... )
         end
     end
-	
-	advEvent.RegisterEventHandlers( false, self:GetEventHandlers() )
 end
-
-
-
 --------------------------------------------------------------------------------
 --- Включить или выключить конкретную категорию логирования.
 --- @param category string имя категории
@@ -75,9 +66,6 @@ function DebugService:SetEnabled( category, isEnabled )
 		self._categories[category] = isEnabled
 	end
 end
-
-
-
 --------------------------------------------------------------------------------
 --- Проверка, включена ли указанная категория логирования.
 --- @param category string Имя категории
@@ -86,9 +74,6 @@ end
 function DebugService:IsEnabled( category )
 	return self._categories[category] == true
 end
-
-
-
 --------------------------------------------------------------------------------
 --- Преорбразовывает в строку и выводит её в лог.
 --- @param category string Категория логирования
@@ -113,11 +98,6 @@ function DebugService:Log( category, ... )
 	
 	log( table.unpack( args ) )
 end
-
-
-
---------------------------------------------------------------------------------
---- @return table handlers
 --------------------------------------------------------------------------------
 function DebugService:GetEventHandlers()
     return {
@@ -143,3 +123,6 @@ function DebugService:GetEventHandlers()
         },
     }
 end
+--------------------------------------------------------------------------------
+DebugService:Init()
+--------------------------------------------------------------------------------
