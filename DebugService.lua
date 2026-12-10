@@ -41,8 +41,11 @@ Global( "log", function( ... )
 end )
 --------------------------------------------------------------------------------
 --- @param categories table|nil Таблица состояния категорий логирования (category - имя категории, значение - boolean).
+--- @param isConsole boolean|nil Мгновенная передача данных в консоль, без ожидания.
 --------------------------------------------------------------------------------
-function DebugService:Init( categories )
+function DebugService:Init( categories, isConsole )
+	_console_api = isConsole or _console_api
+	
 	if not self._categories then
 		advEvent.RegisterEventHandlers( false, self:GetEventHandlers() )
 	end
