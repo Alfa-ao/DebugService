@@ -25,4 +25,8 @@ DebugService.LogReaction( 222 ) -- выведет: 222
 
 -- Дополнительно для быстроты и удобства:
 log( 111, 222, {}, mainForm )
+
+-- Для немедленной передачи в консоль
+DebugService:Init( nil, true )
+log( "avatar is exist" )
 ```
