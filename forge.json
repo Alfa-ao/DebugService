@@ -1,14 +1,15 @@
 {
-    "name": "Debug",
+    "version": "v2",
+    "name": "DebugService",
     "type": "Library",
     "execute": {
         "unpack": [
             "DebugService.lua"
         ]
     },
-    "files": {
-		"/Mods/SampleCommon/CoreScripts/AddonBaseUserMods.lua": 100,
-		"/Mods/SampleCommon/CoreScripts/AddonBase.lua": 100,
-		"DebugService.lua": 20
+    "ScriptFileRefs": {
+        "/Mods/SampleCommon/CoreScripts/AddonBaseUserMods.lua": 100,
+        "/Mods/SampleCommon/CoreScripts/AddonBase.lua": 100,
+        "DebugService.lua": 20
     }
 }
